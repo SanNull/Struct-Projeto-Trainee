@@ -1,4 +1,4 @@
-interface Jogo {
+export interface IJogo {
     id: Number,
     titulo: string,
     descricao: string,

@@ -1,4 +1,4 @@
-interface Usuario {
+export interface IUsuario {
     id: Number,
     nome: string,
     email: string,
