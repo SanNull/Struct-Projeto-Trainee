@@ -3,4 +3,5 @@ interface Usuario {
     nome: string,
     email: string,
     senha: string
+    criadoEm: Date
 }

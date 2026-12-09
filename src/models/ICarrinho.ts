@@ -1,4 +1,4 @@
-interface Carrinho {
+interface Compra {
     id_usuario : number,
-    id_jogos: number[]
+    id_jogo: number
 }
