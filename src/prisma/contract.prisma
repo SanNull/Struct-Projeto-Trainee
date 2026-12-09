@@ -1,21 +1,27 @@
 // use prisma-8
 
-model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  senha     String
+  name      String
+  createdAt DateTime @default(now()) @onCreate(now())
+  compras Compra[]
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+model Jogo {
+  id         Int        @id @default(autoincrement())
+  titulo     String
+  descricao  String
+  imagemLink String
+  categorias String[]
+  preco      Float
+  compras Compra[]?
+}
+
+model Compra {
+  idUsuario Int @id
+  idJogo Int
+  jogo Jogo @relation(fields: [idJogo], references: [id])
+  usuario Usuario @relation(fields: [idUsuario], references: [id])
 }
